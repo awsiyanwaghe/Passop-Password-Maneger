@@ -2,35 +2,28 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  useNavigate,
+  Navigate,
 } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { ToastContainer, toast } from "react-toastify";
-
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AuthForm from "./components/AuthForm";
 import Manager from "./components/Manager";
-
+import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 function AppWrapper() {
   const [user, setUser] = useState(null);
 
-  // Check localStorage on mount
   useEffect(() => {
     const savedUser = localStorage.getItem("userInfo");
     if (savedUser) setUser(JSON.parse(savedUser));
   }, []);
 
-  // Logout function
   const logout = () => {
     localStorage.removeItem("userInfo");
     setUser(null);
-    toast.success("Logged out successfully!", {
-      autoClose: 3000,
-      position: "top-right",
-    });
+    toast.success("Logged out successfully!");
   };
 
   return (
@@ -39,9 +32,17 @@ function AppWrapper() {
       <Routes>
         <Route path="/" element={<Manager user={user} />} />
         <Route path="/login" element={<AuthForm setUser={setUser} />} />
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       <Footer />
-      <ToastContainer position="top-right" autoClose={3000} theme="dark" />
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="dark"
+      />
     </>
   );
 }
